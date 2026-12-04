@@ -393,9 +393,67 @@ const VALUE_SET_CATALOG = [
   },
 ];
 
+const VALUE_SET_COMPONENT_IMAGES = {
+  'Lavender Lune': {
+    Soap: '/product_per/lavender_lune_soap/Lavender Lune 1.png',
+    Oil: '/product_per/lavender oil/Lavender Lune Bathing oil 5.png',
+    Scrub: '/product_per/lavender lune scrub/Lavender Lune  Scrub . 1.png',
+    Salt: '/product_per/lavender lune salt/Lavender Lune  Salt S3.png',
+    Fizz: '/product_per/lavender lune fizz/Lavender Lune Bath Fizz 1.png',
+  },
+  Eucalume: {
+    Soap: '/product_per/Eucalume Essence Soap/Eucalyptus Soap.1.png',
+    Oil: '/product_per/eucalyptus oil/Eucalyptus Bathing Oil 3.png',
+    Scrub: '/product_per/eucaluptus scrub/Eucaluptus Scrub 2.png',
+    Salt: '/product_per/eucalyptus salt/Eucalyptus Bathing Salt 1.png',
+    Fizz: '/product_per/eucalyptus fizz/Eucalyptus Body Fizz  10.png',
+  },
+  Rose: {
+    Soap: '/product_per/Roselle Rust Soap/Rose Soap 1.png',
+    Oil: '/product_per/rose oil/Rose bathing oil 3.png',
+    Scrub: '/product_per/Rose scrub/Rose Scrb 3.png',
+    Salt: '/product_per/rose salt/Rose bath Salt 1.png',
+    Fizz: '/product_per/rose fizz/Rose bath Fizz 6.png',
+  },
+  Marigold: {
+    Soap: '/product_per/Marigold Mirage Soap/Marigold Soap 1.png',
+    Oil: '/product_per/marigold bath oil/Marigold bath Oil 4.png',
+    Scrub: '/product_per/marigold scrub/Marigold Scrb 3.png',
+    Salt: '/product_per/marigold salt/Maeigold  Salt. 1.png',
+    Fizz: '/product_per/marigold fizz/Marigold bath fizz 5 .png',
+  },
+  Mogra: {
+    Soap: '/product_per/mogra soap/Mogra. Soap 1.png',
+    Oil: '/product_per/jasmine oil/Jasmine Bathing oil 2.png',
+    Scrub: '/product_per/mogra scrub/Mogra Scrb 3.png',
+    Salt: '/product_per/mogra salt/Mlogra Salt. 1.png',
+    Fizz: '/product_per/jasmine fizz/Jasmine Bath Fizz 5.png',
+  },
+  Coffee: {
+    Soap: '/product_per/coffee soap/Coffee Soap 1.png',
+    Oil: '/product_per/coffee oil/Coffee Bathing Oil 3.png',
+    Scrub: '/product_per/coffee scrub/Coffee Body scrub 4.png',
+    Salt: '/product_per/coffee fizz/Coffee Bathing Salt 2.png',
+    Fizz: '/product_per/coffee fizz/Coffee Bath fizz 5.png',
+  },
+};
+
+function getValueSetComponentImages(title) {
+  const collection = Object.keys(VALUE_SET_COMPONENT_IMAGES).find((name) => title.startsWith(name));
+  if (!collection) return [];
+
+  const setName = title.slice(collection.length);
+  const componentTypes = /complete ritual/i.test(setName)
+    ? ['Scrub', 'Soap', 'Oil', 'Salt', 'Fizz']
+    : [...setName.matchAll(/\b(Scrub|Soap|Oil|Salt|Fizz)\b/gi)].map((match) => match[1]);
+
+  return componentTypes.map((type) => VALUE_SET_COMPONENT_IMAGES[collection][type]).filter(Boolean);
+}
+
 
 export const VALUE_SET_PRODUCTS = VALUE_SET_CATALOG.map((item, index) => {
   const discountPercent = Math.round((1 - item.price / item.compareAtPrice) * 100);
+  const componentImages = getValueSetComponentImages(item.title);
   return {
     id: `vs-${index + 1}`,
     title: item.title,
@@ -408,7 +466,7 @@ export const VALUE_SET_PRODUCTS = VALUE_SET_CATALOG.map((item, index) => {
     available: true,
     badge: item.badge,
     image: item.image,
-    images: [item.image],
+    images: [...new Set([item.image, ...componentImages])],
     catalogPath: '/value-sets',
     subtitle: 'Curated value set with complementary Self Soul favourites',
     size: 'Value Set',
