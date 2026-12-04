@@ -3,7 +3,18 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Newsletter from '../components/Newsletter';
 import BrandStoryBanner from '../components/BrandStoryBanner';
-import { BESTSELLERS } from '../data/products';
+import { BATH_PRODUCTS } from '../data/products';
+
+const PRODUCT_BY_TITLE = new Map(BATH_PRODUCTS.map((product) => [product.title, product]));
+
+const BESTSELLER_TILES = [
+  { title: 'Lavende Lune Soap', image: '/product_per/Lavende Lune Soap.png' },
+  { title: 'Lavende Lune Oil', image: '/product_per/Lavende Lune Oil.png' },
+  { title: 'Lavende Lune Scrub', image: '/product_per/Lavende Lune Scrub.png' },
+  { title: 'Lavende Lune Fizz', image: '/product_per/Lavende Lune Fizz.png' },
+  { title: 'Eucalume Essence Soap', image: '/product_per/Eucalume Essence Soap.png' },
+  { title: 'Herbal Powder', image: '/product_per/Herbal_powder/Herbal Powder  3.png' },
+].map((tile) => ({ ...PRODUCT_BY_TITLE.get(tile.title), ...tile }));
 
 const bathRituals = [
   { title: "Relaxing", img: "/home/relaxing.jpeg", href: "/bath?category=fizz" },
@@ -112,7 +123,7 @@ export default function Home() {
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3 md:h-full md:grid-cols-3 md:grid-rows-2">
-              {BESTSELLERS.map((item) => (
+              {BESTSELLER_TILES.map((item) => (
                 <Link
                   key={item.slug}
                   to={`/bath/${item.slug}`}
