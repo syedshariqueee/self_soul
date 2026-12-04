@@ -24,6 +24,8 @@ const NAV_ITEMS = [
 function navTarget(item) {
   if (item === 'Home') return '/';
   if (item === 'Bath') return '/bath';
+  if (item === 'Body') return '/body';
+  if (item === 'Face') return '/face';
   if (item === 'Value Sets') return '/value-sets';
   if (item === 'Our Heritage') return '/our-heritage';
   if (item === 'Contact Us') return '/contact-us';
@@ -188,7 +190,7 @@ export default function Header() {
                         ].map((cat, idx) => (
                           <Link
                             key={cat}
-                            to="#"
+                            to="/face"
                             className={`text-[10px] font-medium tracking-widest transition-colors ${
                               idx === 0
                                 ? "text-[#5f6a62]"
@@ -210,7 +212,7 @@ export default function Header() {
                             />
                           </div>
                           <Link
-                            to="#"
+                            to="/face"
                             className="flex items-center gap-1 text-[12px] font-semibold text-[#1c2d3a] hover:underline"
                           >
                             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
@@ -227,7 +229,7 @@ export default function Header() {
                             />
                           </div>
                           <Link
-                            to="#"
+                            to="/face"
                             className="flex items-center gap-1 text-[12px] font-semibold text-[#1c2d3a] hover:underline"
                           >
                             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
