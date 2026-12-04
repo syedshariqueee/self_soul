@@ -25,6 +25,8 @@ import Orders from './pages/Orders';
 import OrderDetail from './pages/OrderDetail';
 import OrderMessage from './pages/OrderMessage';
 import ComingSoon from './pages/ComingSoon';
+import Blogs from './pages/Blogs';
+import BlogArticle from './pages/BlogArticle';
 import { CartProvider } from './context/CartContext';
 import CartDrawer from './components/CartDrawer';
 
@@ -43,6 +45,8 @@ function App() {
           <Route path="/bath" element={<Bath />} />
           <Route path="/body" element={<ComingSoon />} />
           <Route path="/face" element={<ComingSoon />} />
+          <Route path="/blogs" element={<Blogs />} />
+          <Route path="/blogs/:slug" element={<BlogArticle />} />
           <Route path="/bath/:slug" element={<ProductDetail />} />
           <Route path="/value-sets" element={<ValueSets />} />
           <Route path="/value-sets/:slug" element={<ProductDetail />} />

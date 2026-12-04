@@ -26,6 +26,7 @@ function navTarget(item) {
   if (item === 'Bath') return '/bath';
   if (item === 'Body') return '/body';
   if (item === 'Face') return '/face';
+  if (item === 'Blogs') return '/blogs';
   if (item === 'Value Sets') return '/value-sets';
   if (item === 'Our Heritage') return '/our-heritage';
   if (item === 'Contact Us') return '/contact-us';
