@@ -348,11 +348,16 @@ export default function Home() {
               </a>
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-5 px-6 w-full max-w-[1100px] mx-auto mb-10">
-              {[1, 2, 3, 4].map((num) => (
-                <div key={num} className="aspect-square w-full overflow-hidden">
+              {[
+                '759558792_18098578637610588_7922492707522944041_n.jpg',
+                '760444082_18098743145610588_9039294797293029443_n.jpg',
+                '775458352_18101339273610588_5765228651176655486_n.jpg',
+                '776498109_18101339369610588_5279283992594184228_n.jpg',
+              ].map((image, index) => (
+                <div key={image} className="aspect-square w-full overflow-hidden">
                   <img 
-                    src={`/home_runner/${num}.jpg`} 
-                    alt={`Social media post ${num}`} 
+                    src={`/instagram_runner/${image}`} 
+                    alt={`Self Soul Instagram post ${index + 1}`} 
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                   />
                 </div>

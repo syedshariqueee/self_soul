@@ -163,6 +163,30 @@ export default function ProductDetail() {
                   alt={product.title}
                   className="absolute inset-0 h-full w-full object-contain p-6 sm:p-8"
                 />
+                {images.length > 1 ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setActiveImage((index) => (index - 1 + images.length) % images.length)}
+                      className="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#1a1a1a] shadow transition hover:bg-white sm:left-3"
+                      aria-label="Previous product image"
+                    >
+                      <svg viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor" aria-hidden>
+                        <path d="M12.7 3.3a1 1 0 010 1.4L7.41 10l5.3 5.3a1 1 0 01-1.42 1.4l-6-6a1 1 0 010-1.4l6-6a1 1 0 011.41 0z" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveImage((index) => (index + 1) % images.length)}
+                      className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#1a1a1a] shadow transition hover:bg-white sm:right-3"
+                      aria-label="Next product image"
+                    >
+                      <svg viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor" aria-hidden>
+                        <path d="M7.3 3.3a1 1 0 000 1.4l5.29 5.3-5.3 5.3a1 1 0 001.42 1.4l6-6a1 1 0 000-1.4l-6-6a1 1 0 00-1.41 0z" />
+                      </svg>
+                    </button>
+                  </>
+                ) : null}
                 <button
                   type="button"
                   onClick={toggleWishlist}
