@@ -72,15 +72,16 @@ const BADGES = ["People's Fav", null, null];
 // directly by Vite, so listing them here lets each product gallery include all
 // images in its own named folder without copying or renaming the original files.
 const PRODUCT_IMAGE_FILES = {
-  'coffee fizz': ['Coffee Bath fizz 5.png', 'Coffee Bathing Salt 2.png'],
+  'coffee fizz': ['Coffee Bath fizz 5.png'],
+  'coffee bathing salt': ['Coffee Bathing Salt 2.png'],
   'coffee oil': ['Coffee Bathing Oil 3.png'],
-  'coffee scrub': ['Coffee Body scrub 1.png', 'Coffee Scrub. 1.png', 'Coffee Scrub . 2.png', 'Coffee Scrb 3.png'],
+  'coffee scrub': ['Coffee Body scrub 1.png', 'Coffee Scrub . 2.png', 'Coffee Scrb 3.png', 'Coffee Scrub. 4.png'],
   'coffee soap': ['Coffee Soap 1.png', 'Coffee Soap2.jpeg', 'Coffee Soap 3.jpeg', 'Coffee Soap 4.jpeg', 'Coffee Soap 5.jpeg', 'Coffee Soap 6.png'],
   'Eucalume Essence Soap': ['Eucalyptus Soap.1.png', 'Eucalyptus Soap.2.png', 'Eucalyptus Soap 3.png', 'Eucalyptus Soap 4.png', 'Eucalyptus Soap.5.png', 'Eucalyptus Soap6.png'],
   'eucaluptus scrub': ['Eucalyptus Body Scrub 1.png', 'Eucalyptus Body Scrub 2.png', 'Eucaluptus Scrub 3.png', 'Eucalyptus Scrb 4.png', 'Eucalyptus Scrub . 5.png'],
-  'eucalyptus fizz': ['Eucalyptus Body Fizz  10.png', 'Eucalyptus Body Fizz  9.png', 'Eucalyptus Body Fizz 11.png'],
-  'eucalyptus oil': ['Eucalyptus Bathing Oil 3.png', 'Eucalyptus Bathing Oil 5.png'],
-  'eucalyptus salt': ['Eucalyptus Bathing Salt 1.png', 'Eucalyptus Bathing Salt 2.png', 'Eucalyptus salt  .2.png', 'Eucalyptus Salt  1.png', 'Eucalyptus salt 3.png'],
+  'eucalyptus fizz': ['Eucalyptus Body Fizz  9.png', 'Eucalyptus Body Fizz  10.png', 'Eucalyptus Body Fizz 11.png'],
+  'eucalyptus oil': ['Eucalyptus Bathing Oil 1.png', 'Eucalyptus Bathing Oil 2.png'],
+  'eucalyptus salt': ['Eucalyptus Bathing Salt 1.png', 'Eucalume Essence Salt 2.png', 'Eucalyptus Bathing Salt 3.png', 'Eucalyptus salt 4.png', 'Eucalyptus Salt  5.png', 'Eucalyptus salt 6.png'],
   'floral soak': ['Floral Soak 1.png', 'Floral Soak 2.png', 'Floral Soak 3.jpg', 'Floral Soak 4.png', 'Floral Soak 5.png'],
   'herbal soak': ['Herbal Soak 1.png', 'Herbal Soak 2.png', 'Herbal Soak 3.png', 'Herbal Soak 4.png', 'Herbal Soak 5.png'],
   Herbal_powder: ['Herbal Powder  1.png', 'Herbal Powder  2.png', 'Herbal Powder  3.png', 'Herbal Powder 4.png'],
@@ -90,31 +91,31 @@ const PRODUCT_IMAGE_FILES = {
   'jasmine scrub': ['Jasmine Body scrub 4.png'],
   'jasmine soap': ['Jasmine Soap 3.png'],
   'lavender lune fizz': ['Lavender Lune Bath Fizz 1.png', 'Lavender Lune Bath Fizz 2.png'],
-  'lavender lune salt': ['Lavender Lune  Salt S3.png', 'Lavender Lune  Salt. 1.png', 'Lavender Lune Bathing Salt 8.png', 'Lavender Lune Bating Salt 7.png', 'Lavender Lune Salt. 2.png'],
+  'lavender lune salt': ['Lavender Lune Bathing Salt 1.png', 'Lavender Lune Salt. 2.png', 'Lavender Lune  Salt S3.png', 'Lavender Lune Bating Salt 7.png'],
   'lavender lune scrub': ['Lavender lune body Scrub 1.png', 'Lavender Lune Body Scrub 2.png', 'Lavender Lune Scrub 3.png', 'Lavender Lune Scrb 4.png', 'Lavender Lune  Scrub 5.png'],
   'lavender oil': ['Lavender Lune Bathing oil 5.png', 'Lavender Lune Bathing oil 6.png'],
   lavender_lune_soap: ['Lavender Lune 1.png', 'Lavender Lune Soap 2.png', 'Lavender Lune [3].png', 'Lavender Lune 4.png', 'Lavender Lune 5.png', 'Lavender Lune  Soap 6.png'],
   'marigold bath oil': ['Marigold bath Oil 4.png'],
   'marigold fizz': ['Marigold bath fizz 5 .png'],
-  'Marigold Mirage Soap': ['Marigold Soap 1.png', 'MArigold Soap 2.png', 'Marigold bath Soap 3.png', 'Marigold Soap 4.png', 'MArigold Soap 5.png', 'Marigold Soap 6.png', 'Marigold Soap 7.png'],
+  'Marigold Mirage Soap': ['Marigold Soap 1.png', 'MArigold Soap 2.png', 'Marigold bath Soap 3.png', 'Marigold Soap 4.png', 'MArigold Soap 5.png', 'Marigold Soap 6.png'],
   'marigold salt': ['Maeigold  Salt. 1.png', 'Marigold bath Salt 1.png', 'Marigold Salt 3.png'],
-  'marigold scrub': ['MArigold Scrub. 1.png', 'Marigold Scrub 2.png', 'MArigold Scrub. 3.png', 'Marigold Scrb 4.png'],
+  'marigold scrub': ['MArigold Scrub. 1.png', 'Marigold Scrub 2.png', 'Marigold Scrb 3.png', 'MArigold Scrub. 4.png'],
   'mogra salt': ['Mlogra Salt. 1.png', 'Mogra Salt . 2S.png', 'Mogra Salt . s3.png'],
   'mogra scrub': ['Mogra Scrub. 1.png', 'Mystic Mogra Muse Scrub 2.png', 'Mogra Scrb 3.png', 'Mogra Scrub. 4.png'],
   'mogra soap': ['Mogra. Soap 1.png', 'Mogra Soap.2.png', 'Mogra Soap.3.png', 'Mogra Soap.4.png', 'Mogra Soap 5.png'],
   'rose fizz': ['Rose bath Fizz 6.png'],
   'rose oil': ['Rose bathing oil 3.png'],
   'rose salt': ['Rose bath Salt 1.png', 'Rose Salt 2S.png', 'Rose Salt 3s.png', 'ROse Salt. 1S.png'],
-  'rose scrub': ['Rose Scrub 1.png', 'Rose Scrub 2.png', 'Rose Scrub 3.png', 'Rose Scrub 4.png', 'Rose Scrb 5.png'],
+  'Rose scrub': ['Rose Scrub 1.png', 'Rose Scrub 2.png', 'Rose Scrub 3.png', 'Rose Scrb 4.png', 'Rose Scrub 5.png'],
   'rose soap': ['Rose bath soap 2.png'],
   'Roselle Rust Soap': ['Rose Soap 1.png', 'Rose Soap 2.png', 'Rose Soap 3.png', 'Rose Soap 4.png', 'Rose Soap 5.png'],
 };
 
 function imageFolderFor(title) {
   const type = title.split(' ').at(-1).toLowerCase();
-  if (title.startsWith('Lavende Lune')) return type === 'soap' ? 'lavender_lune_soap' : `lavender lune ${type}`;
+  if (title.startsWith('Lavende Lune')) return type === 'soap' ? 'lavender_lune_soap' : type === 'oil' ? 'lavender oil' : `lavender lune ${type}`;
   if (title.startsWith('Eucalume Essence')) return type === 'soap' ? 'Eucalume Essence Soap' : type === 'scrub' ? 'eucaluptus scrub' : `eucalyptus ${type}`;
-  if (title.startsWith('Roselle Rust')) return type === 'soap' ? 'Roselle Rust Soap' : `rose ${type}`;
+  if (title.startsWith('Roselle Rust')) return type === 'soap' ? 'Roselle Rust Soap' : type === 'scrub' ? 'Rose scrub' : `rose ${type}`;
   if (title.startsWith('Marigold Mirage')) return type === 'soap' ? 'Marigold Mirage Soap' : type === 'oil' ? 'marigold bath oil' : type === 'fizz' ? 'marigold fizz' : `marigold ${type}`;
   if (title.startsWith('Mystic Mogra Muse')) return type === 'soap' ? 'mogra soap' : type === 'oil' ? 'jasmine oil' : type === 'fizz' ? 'jasmine fizz' : type === 'salt' ? 'mogra salt' : 'mogra scrub';
   if (title.startsWith('Vanille Mocha')) return `coffee ${type}`;
@@ -125,16 +126,13 @@ function imageFolderFor(title) {
 }
 
 function galleryFor(title) {
-  if (title === 'Vanille Mocha Salt') {
-    const file = PRODUCT_IMAGE_FILES['coffee fizz'][1];
-    return [`/product_per/coffee%20fizz/${encodeURIComponent(file)}`];
-  }
+  if (title === 'Vanille Mocha Salt') return [`/product_per/coffee%20bathing%20salt/${encodeURIComponent(PRODUCT_IMAGE_FILES['coffee bathing salt'][0])}`];
+  if (title === 'Mystic Mogra Muse Oil' || title === 'Mystic Mogra Muse Fizz') return [`/product_per/${encodeURIComponent(`${title}.png`)}`];
 
   const folder = imageFolderFor(title);
   const files = folder ? PRODUCT_IMAGE_FILES[folder] : null;
   if (!files?.length) return [bathImage(title)];
   const imageFolders = [folder];
-  if (title.startsWith('Mystic Mogra Muse') && !title.endsWith('Scrub')) imageFolders.push(`jasmine ${title.split(' ').at(-1).toLowerCase()}`);
   let gallery = imageFolders.flatMap((imageFolder) =>
     (PRODUCT_IMAGE_FILES[imageFolder] || []).map(
       (file) => `/product_per/${encodeURIComponent(imageFolder)}/${encodeURIComponent(file)}`,
