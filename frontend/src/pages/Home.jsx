@@ -3,6 +3,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Newsletter from '../components/Newsletter';
 import BrandStoryBanner from '../components/BrandStoryBanner';
+import ShopByRitual from '../components/ShopByRitual';
 import { BATH_PRODUCTS } from '../data/products';
 
 const PRODUCT_BY_TITLE = new Map(BATH_PRODUCTS.map((product) => [product.title, product]));
@@ -43,6 +44,8 @@ export default function Home() {
             className="block h-[260px] w-full object-cover sm:h-[360px] md:h-[460px] lg:h-[520px]"
           />
         </section>
+
+        <ShopByRitual />
 
         <section className="bg-[#faf3eb] px-4 py-12 sm:px-6 sm:py-14 md:px-10 md:py-16 lg:px-14">
           <h3 className="text-center font-['Montserrat',sans-serif] text-2xl font-medium tracking-tight text-[#1a3030] sm:text-3xl md:text-[32px]">

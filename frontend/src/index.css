@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Mhiora";
+  src: url("/fonts/Mhiora.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poiret One";
+  src: url("/fonts/PoiretOne-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.bath-ritual-type {
+  font-family: "Mhiora", "Poiret One", sans-serif;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
 * {
   box-sizing: border-box;
 }
