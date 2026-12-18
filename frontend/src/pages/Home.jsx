@@ -5,6 +5,7 @@ import Newsletter from '../components/Newsletter';
 import BrandStoryBanner from '../components/BrandStoryBanner';
 import ShopByRitual from '../components/ShopByRitual';
 import CleanBeauty from '../components/CleanBeauty';
+import HerbalBathBanner from '../components/HerbalBathBanner';
 import { BATH_PRODUCTS } from '../data/products';
 
 const PRODUCT_BY_TITLE = new Map(BATH_PRODUCTS.map((product) => [product.title, product]));
@@ -155,30 +156,7 @@ export default function Home() {
 
         <CleanBeauty />
 
-        <section
-          className="relative flex min-h-[min(520px,70vh)] w-full items-center justify-center px-6 py-16 md:min-h-[min(580px,65vh)] md:py-24"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(0,0,0,0.06), rgba(0,0,0,0.12)), url('/home/image_text.jpeg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        >
-          <p
-            className="relative z-[1] mx-auto flex w-full max-w-[min(56rem,94vw)] flex-col items-center gap-2 text-center font-['Montserrat',sans-serif] text-sm font-medium leading-[1.62] tracking-normal text-white md:gap-2.5 md:text-sm lg:text-[17px] xl:text-lg"
-            style={{
-              textShadow: "0 1px 12px rgba(0,0,0,0.22)",
-            }}
-          >
-            <span className="block w-full text-balance md:w-auto md:whitespace-nowrap">
-              Experience harmonious blend of time - honored traditions and locally sourced ingredients,
-            </span>
-            <span className="block w-full text-balance md:w-auto md:whitespace-nowrap">
-              chosen for its unique ability to nurture and rejuvenate the skin.
-            </span>
-          </p>
-        </section>
+        <HerbalBathBanner />
 
         <section className="bg-[#687C69] px-6 py-14 text-white sm:px-8 sm:py-16 md:py-20 lg:px-10 lg:py-[4.5rem]">
           <div className="mx-auto flex max-w-[900px] flex-col items-center">

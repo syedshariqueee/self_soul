@@ -1,0 +1,91 @@
+.herbal-bath-banner {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  min-height: 484px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 6.45vw;
+  background: #765338 url('/home/herbal-bath-banner.png') center 55% / cover no-repeat;
+  color: #1b3638;
+  text-align: center;
+}
+
+.herbal-bath-banner__inner {
+  width: 100%;
+  max-width: 1275px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.herbal-bath-banner__glass {
+  width: 100%;
+  padding: 16px 10px 24px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 25px;
+  background: rgb(228 212 181 / 56%);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  transition: backdrop-filter 350ms ease, -webkit-backdrop-filter 350ms ease, background-color 350ms ease;
+}
+
+.herbal-bath-banner__copy h2 {
+  font-size: clamp(32px, 3.82vw, 55px);
+  line-height: 1.2;
+}
+
+.herbal-bath-banner__copy p {
+  margin: 15px auto 0;
+  max-width: 1266px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 500;
+  line-height: 1.62;
+}
+
+.herbal-bath-banner__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 51px;
+  min-width: 179px;
+  padding: 10px 24px;
+  border-radius: 24px;
+  background: #1b3638;
+  font: 500 18px 'Montserrat', sans-serif;
+  color: #e4d4b5;
+}
+
+.herbal-bath-banner__button span { color: #e4d4b5; }
+.herbal-bath-banner__button:focus-visible { outline: 2px solid #e4d4b5; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .herbal-bath-banner:hover .herbal-bath-banner__copy,
+  .herbal-bath-banner:focus-within .herbal-bath-banner__copy {
+    animation: herbal-copy-reveal 650ms ease both;
+  }
+
+  .herbal-bath-banner:hover .herbal-bath-banner__glass,
+  .herbal-bath-banner:focus-within .herbal-bath-banner__glass {
+    background-color: rgb(228 212 181 / 64%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition-delay: 180ms;
+  }
+}
+
+@keyframes herbal-copy-reveal {
+  0% { filter: blur(0); }
+  25% { filter: blur(5px); }
+  100% { filter: blur(0); }
+}
+
+@media (max-width: 640px) {
+  .herbal-bath-banner { min-height: 400px; padding: 32px 16px; }
+  .herbal-bath-banner__glass { padding: 18px 14px; border-radius: 20px; }
+  .herbal-bath-banner__button { min-height: 44px; min-width: 140px; font-size: 14px; }
+}
