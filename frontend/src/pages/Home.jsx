@@ -4,6 +4,7 @@ import Footer from '../components/Footer';
 import Newsletter from '../components/Newsletter';
 import BrandStoryBanner from '../components/BrandStoryBanner';
 import ShopByRitual from '../components/ShopByRitual';
+import CleanBeauty from '../components/CleanBeauty';
 import { BATH_PRODUCTS } from '../data/products';
 
 const PRODUCT_BY_TITLE = new Map(BATH_PRODUCTS.map((product) => [product.title, product]));
@@ -152,86 +153,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-[#ebddd1] px-4 py-12 sm:px-6 sm:py-14 md:px-10 md:py-16 lg:px-14">
-          <div className="mx-auto max-w-[720px] text-center text-[#1a3030]">
-            <h2 className="font-serif text-2xl font-normal leading-snug sm:text-3xl md:text-[32px]">
-              Clean Beauty. It&apos;s in our DNA
-            </h2>
-            <p className="mt-5 font-['Montserrat',sans-serif] text-base font-medium leading-[1.62] tracking-normal text-[#3d4a42]">
-              Our entire product portfolio is clean, green, and cruelty-free. At least 99% of plant-based
-              ingredients are derived from organic farming, and all products contain a minimum of 98%
-              natural ingredients. We also test our products for suitability to even the most sensitive
-              skin, so the whole family can feel confident using OW.
-            </p>
-            <div className="mt-10 flex flex-wrap items-start justify-center gap-8 sm:gap-10 md:mt-12 md:gap-14">
-              {[
-                {
-                  label: "Natural origin",
-                  svg: (
-                    <path
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.25"
-                      strokeLinecap="round"
-                      d="M12 22c0-6 4-10 8-14M12 22c0-5-2-9-6-12m6 12c-2-8 2-14 6-18M14 6l-2 4"
-                    />
-                  ),
-                },
-                {
-                  label: "Sensitive skin",
-                  svg: (
-                    <>
-                      <circle cx="12" cy="10" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.25" />
-                      <path
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.25"
-                        strokeLinecap="round"
-                        d="M6.5 18.5c1.2-2.5 3.4-4 5.5-4s4.3 1.5 5.5 4"
-                      />
-                    </>
-                  ),
-                },
-                {
-                  label: "Cruelty-free",
-                  svg: (
-                    <path
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.25"
-                      strokeLinejoin="round"
-                      d="M9 10c0-1.5 1-2.5 2.5-3S15 8 15 10v1.5c1 0 2 .8 2 2v1c0 1.5-1 2.5-2.5 2.5H10M9 10v6.5M12 6V4M10 4h4"
-                    />
-                  ),
-                },
-                {
-                  label: "Gentle care",
-                  svg: (
-                    <path
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.25"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M8 14c2 2 4 2.5 6 1.5 1.5-.8 2.5-2.5 2-4.5-.3-1.8-2.5-3.5-3.5-4.5-1-1-2.5-.5-3.5.5S6.5 12 8 14z"
-                    />
-                  ),
-                },
-              ].map((item) => (
-                <div key={item.label} className="flex w-[72px] flex-col items-center gap-2 sm:w-[80px]">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#1a3030]/35 text-[#1a3030]">
-                    <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden>
-                      {item.svg}
-                    </svg>
-                  </span>
-                  <span className="font-['Montserrat',sans-serif] text-[10px] leading-tight text-[#3d4a42] sm:text-[11px]">
-                    {item.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <CleanBeauty />
 
         <section
           className="relative flex min-h-[min(520px,70vh)] w-full items-center justify-center px-6 py-16 md:min-h-[min(580px,65vh)] md:py-24"
