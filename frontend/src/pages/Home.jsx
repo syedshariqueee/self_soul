@@ -12,9 +12,9 @@ import NatureStories from '../components/NatureStories';
 import BrandHighlights from '../components/BrandHighlights';
 import InstagramBenefitsStrip from '../components/InstagramBenefitsStrip';
 const bathRituals = [
-  { title: "Relaxing", img: "/home/relaxing.jpeg", href: "/bath?category=fizz" },
-  { title: "Healing", img: "/home/healing.jpeg", href: "/bath?category=salts" },
-  { title: "Nourishing", img: "/home/nourishing.jpeg", href: "/bath?category=oils" },
+  { title: "Relaxing", img: "/hero section/bath rituals/relaxing.jpg", position: "center 30%", zoom: true, href: "/bath?category=fizz" },
+  { title: "Healing", img: "/hero section/bath rituals/healing.jpg", position: "center bottom", href: "/bath?category=salts" },
+  { title: "Nourishing", img: "/hero section/bath rituals/nourshing.jpg", position: "center 85%", href: "/bath?category=oils" },
 ];
 
 const ingredientTags = [
@@ -50,11 +50,11 @@ export default function Home() {
           />
         </section>
 
-        <section className="bg-[#faf3eb] px-4 py-12 sm:px-6 sm:py-14 md:px-10 md:py-16 lg:px-14">
-          <h3 className="text-center font-['Montserrat',sans-serif] text-2xl font-medium tracking-tight text-[#1a3030] sm:text-3xl md:text-[32px]">
+        <section className="relative left-1/2 w-screen -translate-x-1/2 bg-[#EBDDD1] px-4 py-12 sm:px-6 md:px-10 lg:min-h-[676px]">
+          <h3 className="bath-ritual-type text-center text-[36px] text-[#1B3638] md:text-[64px]">
             Bath Rituals
           </h3>
-          <div className="mx-auto mt-8 grid max-w-[1200px] justify-items-center gap-4 sm:mt-10 sm:grid-cols-3 sm:gap-5 md:gap-6">
+          <div className="mx-auto mt-8 grid max-w-[1232px] justify-items-center gap-4 sm:mt-[42px] sm:grid-cols-3 sm:gap-5 md:gap-8 lg:gap-16">
             {bathRituals.map((item) => (
               <Link
                 key={item.title}
@@ -64,17 +64,25 @@ export default function Home() {
                 <img
                   src={item.img}
                   alt={item.title}
-                  className="absolute inset-0 h-full w-full scale-105 object-cover blur-[2.6px] transition-transform duration-500 group-hover:scale-110"
+                  style={{ objectPosition: item.position }}
+                  className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 ${item.zoom ? 'scale-[1.08] group-hover:scale-[1.12]' : 'group-hover:scale-105'}`}
                 />
-                <div
-                  className="absolute inset-0 bg-black/[0.28]"
-                  aria-hidden
-                />
-                <p className="absolute inset-0 flex items-center justify-center font-['Montserrat',sans-serif] text-xl font-medium text-white sm:text-2xl">
+                <p className="bath-ritual-type absolute inset-0 flex items-center justify-center text-[clamp(28px,4.45vw,64px)] text-[#EBDDD1]">
                   {item.title}
                 </p>
               </Link>
             ))}
+          </div>
+        </section>
+
+        <section className="relative left-1/2 flex min-h-[240px] w-screen -translate-x-1/2 items-center justify-center bg-[#E4D4B5] px-6 py-10 text-center text-[#1B3638] md:min-h-[300px]">
+          <div className="w-full max-w-[1266px]">
+            <h2 className="bath-ritual-type text-[36px] md:text-[55px]">
+              We honour the lost art of Bathing
+            </h2>
+            <p className="mx-auto mt-4 w-full max-w-[1266px] font-['Montserrat',sans-serif] text-base font-medium leading-[1.62] tracking-normal md:text-[18px]">
+              A time when bathing was more than cleansing; it was a sacred practice of nurturing, restoring and reconnecting with oneself. Inspired by the wisdom of Ayurveda and the healing language of botanicals, we bring forgotten traditions into modern living. Through herbs, flowers, oils and mindful rituals, we invite you to slow down, reconnect with nature and rediscover the beauty of bathing.
+            </p>
           </div>
         </section>
 
@@ -115,6 +123,7 @@ export default function Home() {
           </div>
         </div>
 
+
         <section className="bg-[#e8e8e8]">
           <div className="flex min-h-[260px] w-full items-center justify-center font-['Montserrat',sans-serif] text-lg font-medium text-[#1a3030] sm:min-h-[320px] sm:text-xl">
             Video
@@ -128,6 +137,7 @@ export default function Home() {
         <RecoveryRitual />
         <NatureStories />
         <BrandHighlights />
+
 
         <section className="bg-[#f7efe3] pt-20 pb-6">
           <div className="flex flex-col items-center">
