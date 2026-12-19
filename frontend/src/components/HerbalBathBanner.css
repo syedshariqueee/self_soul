@@ -23,14 +23,30 @@
 }
 
 .herbal-bath-banner__glass {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   padding: 16px 10px 24px;
   border: 1px solid rgb(255 255 255 / 40%);
   border-radius: 25px;
+}
+
+.herbal-bath-banner__glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
   background: rgb(228 212 181 / 56%);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
-  transition: backdrop-filter 350ms ease, -webkit-backdrop-filter 350ms ease, background-color 350ms ease;
+  transition: backdrop-filter 450ms ease, -webkit-backdrop-filter 450ms ease, background-color 450ms ease;
+}
+
+.herbal-bath-banner__copy {
+  position: relative;
+  z-index: 1;
 }
 
 .herbal-bath-banner__copy h2 {
@@ -63,19 +79,36 @@
 .herbal-bath-banner__button span { color: #e4d4b5; }
 .herbal-bath-banner__button:focus-visible { outline: 2px solid #e4d4b5; outline-offset: 4px; }
 
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .herbal-bath-banner:hover .herbal-bath-banner__copy,
+.herbal-bath-banner:focus-within .herbal-bath-banner__glass::before {
+  background-color: rgb(228 212 181 / 68%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition-delay: 180ms;
+}
+
+@media (hover: hover) {
+  .herbal-bath-banner:hover .herbal-bath-banner__glass::before {
+    background-color: rgb(228 212 181 / 68%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition-delay: 180ms;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
   .herbal-bath-banner:focus-within .herbal-bath-banner__copy {
     animation: herbal-copy-reveal 650ms ease both;
   }
 
-  .herbal-bath-banner:hover .herbal-bath-banner__glass,
-  .herbal-bath-banner:focus-within .herbal-bath-banner__glass {
-    background-color: rgb(228 212 181 / 64%);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    transition-delay: 180ms;
+  @media (hover: hover) {
+    .herbal-bath-banner:hover .herbal-bath-banner__copy {
+      animation: herbal-copy-reveal 650ms ease both;
+    }
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .herbal-bath-banner__glass::before { transition: none; }
 }
 
 @keyframes herbal-copy-reveal {
