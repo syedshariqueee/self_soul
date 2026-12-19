@@ -10,6 +10,7 @@ import IngredientHighlights from '../components/IngredientHighlights';
 import RecoveryRitual from '../components/RecoveryRitual';
 import NatureStories from '../components/NatureStories';
 import BrandHighlights from '../components/BrandHighlights';
+import InstagramBenefitsStrip from '../components/InstagramBenefitsStrip';
 import { BATH_PRODUCTS } from '../data/products';
 
 const PRODUCT_BY_TITLE = new Map(BATH_PRODUCTS.map((product) => [product.title, product]));
@@ -194,7 +195,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-[#f7efe3] pt-20 pb-20">
+        <section className="bg-[#f7efe3] pt-20">
           <div className="flex flex-col items-center">
             <h3 className="mb-10 font-medium text-[#1a3636] text-lg sm:text-[22px]">
               <a
@@ -224,21 +225,9 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="border-y border-[#1a3636]/20 w-full overflow-hidden whitespace-nowrap py-4">
-            <div className="inline-block animate-[marquee_20s_linear_infinite]">
-              <span className="text-[#45504c] text-[15px] font-medium mx-8">100% Organic Ingredient</span>
-              <span className="text-[#45504c] text-[15px] font-medium mx-8">100% Clinically Tested</span>
-              <span className="text-[#45504c] text-[15px] font-medium mx-8">Suitable For All Skin Types</span>
-              <span className="text-[#45504c] text-[15px] font-medium mx-8">100% Vegan</span>
-              <span className="text-[#45504c] text-[15px] font-medium mx-8">100% Cruelty Free</span>
-              <span className="text-[#45504c] text-[15px] font-medium mx-8">100% Organic Ingredients</span>
-              <span className="text-[#45504c] text-[15px] font-medium mx-8">100% Clinically Tested</span>
-              <span className="text-[#45504c] text-[15px] font-medium mx-8">Suitable For All Skin Types</span>
-              <span className="text-[#45504c] text-[15px] font-medium mx-8">100% Vegan</span>
-              <span className="text-[#45504c] text-[15px] font-medium mx-8">100% Cruelty Free</span>
-            </div>
-          </div>
         </section>
+
+        <InstagramBenefitsStrip />
 
         <BrandStoryBanner imageSrc="/footer-banner/homebanner.png" />
         <Newsletter />
