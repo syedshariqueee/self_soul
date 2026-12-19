@@ -4,16 +4,18 @@ const stories = [
   {
     title: 'Unveiling the symphony of Nature',
     description: 'Organic Works understands that true beauty should not come at the expense of the environment. Every product is crafted with love and care, minimizing its carbon footprint. The true source of strength for the brand is the earth itself, using ingredients sourced from Organic farming. With 99% of its plant-based ingredients derived from sustainable sources, the brand is firmly rooted in Nature’s abundance.',
-    image: '/home/side.jpeg',
-    alt: 'A hand among wildflowers',
+    image: '/content/1.jpg',
+    alt: 'A woman soaking in water among lush green leaves',
+    position: 'center 80%',
     panel: 'bg-[#235347] text-[#EBDDD1]',
     copy: 'text-[#D6BC97]',
   },
   {
     title: 'Dive into the world of Organic Works',
     description: 'Elevate your senses with the purity of our secret ingredients, lovingly nurtured by the Scottish landscape. Our commitment to authenticity goes beyond the surface – it’s a dedication to preserving the very essence of the land, ensuring that each fragrance, feel and texture orchestrated into the Organic Works range, is a genuine connection to the heart of Scotland.',
-    image: '/home/rightside.jpeg',
-    alt: 'A woman enjoying the scent of a flower',
+    image: '/content/2.jpg',
+    alt: 'Hands cupping water with the words Balance Like Water',
+    position: 'center 28%',
     panel: 'bg-[#1B3638] text-[#D6BC97]',
     copy: 'text-[#FDF3EC]',
   },
@@ -29,6 +31,7 @@ export default function NatureStories() {
               src={story.image}
               alt={story.alt}
               loading="lazy"
+              style={{ objectPosition: story.position }}
               className="h-[280px] w-full object-cover sm:h-[360px] md:absolute md:inset-0 md:h-full"
             />
           </div>
