@@ -25,6 +25,17 @@ const ingredientTags = [
   "100% curated",
 ];
 
+const heroHighlights = [
+  '100% natural botanicals',
+  'Clean Beauty',
+  'Plant based Bathcare',
+  '100% Organic',
+  '100% Pure',
+  'Ayurvedic Beauty',
+  'Herbal Care',
+  'Holistic Self Care',
+];
+
 export default function Home() {
   return (
     <main className="overflow-x-hidden bg-[#f7f5f2] pb-8 text-[#203229] md:pb-10">
@@ -38,8 +49,6 @@ export default function Home() {
             className="block h-[260px] w-full object-cover sm:h-[360px] md:h-[460px] lg:h-[520px]"
           />
         </section>
-
-        <ShopByRitual />
 
         <section className="bg-[#faf3eb] px-4 py-12 sm:px-6 sm:py-14 md:px-10 md:py-16 lg:px-14">
           <h3 className="text-center font-['Montserrat',sans-serif] text-2xl font-medium tracking-tight text-[#1a3030] sm:text-3xl md:text-[32px]">
@@ -76,19 +85,35 @@ export default function Home() {
             marginRight: "calc(50% - 50vw)",
           }}
         >
-          <div className="flex w-full flex-col gap-0 md:h-[560px] md:min-h-[560px] md:flex-row">
-            <img
-              src="/home/two.jpeg"
-              alt="Organic works products in a natural setting"
-              className="block aspect-[4/3] w-full bg-[#102418] object-fill md:aspect-auto md:h-full md:w-1/2 md:min-h-0"
-            />
-            <img
-              src="/home/twoimages.jpeg"
-              alt="Hair care benefits"
-              className="block aspect-[4/3] w-full bg-[#102418] object-fill md:aspect-auto md:h-full md:w-1/2 md:min-h-0"
-            />
+          <div className="grid w-full grid-cols-1 md:grid-cols-2">
+            {[
+              { title: 'Botanical Bath Set', image: '/hero section/New folder/botalical.jpg' },
+              { title: 'Wellness Set', image: '/hero section/New folder/wellness set.png' },
+            ].map((set) => (
+              <div key={set.title} className="relative aspect-square overflow-hidden bg-[#1B3638]">
+                <img src={set.image} alt={set.title} className={`absolute inset-0 h-full w-full object-cover ${set.title === 'Botanical Bath Set' ? 'scale-[1.08]' : ''}`} />
+                <div className="absolute inset-x-0 bottom-0 flex h-[34.4%] items-end justify-center bg-linear-to-t from-[#1B3638] via-[#1B3638]/65 to-transparent px-3 pb-[5%]">
+                  <h2 className="bath-ritual-type text-center text-[clamp(24px,5.9vw,85px)] text-[#EBDDD1]" style={{ lineHeight: 0.98 }}>{set.title}</h2>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="flex min-h-[120px] items-center justify-center bg-[#1B3638] px-6 py-6 text-center font-['Montserrat',sans-serif] text-[clamp(20px,3.125vw,45px)] font-normal leading-[1.2] tracking-normal text-[#D6BC97] md:min-h-[208px]">
+            Melt away your stress, Sleep Deeper, Feel like you again.
           </div>
         </section>
+
+        <ShopByRitual />
+
+        <div className="relative left-1/2 flex h-14 w-screen -translate-x-1/2 items-center overflow-hidden bg-[#1B3638] text-white sm:h-[88px]">
+          <div className="flex w-max shrink-0 animate-[marquee_30s_linear_infinite] font-['Montserrat',sans-serif] text-base font-medium leading-[1.2] sm:text-2xl motion-reduce:animate-none">
+            {[0, 1].map((copy) => (
+              <div key={copy} aria-hidden={copy === 1 ? true : undefined} className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12">
+                {heroHighlights.map((highlight) => <span key={highlight} className="whitespace-nowrap">{highlight}</span>)}
+              </div>
+            ))}
+          </div>
+        </div>
 
         <section className="bg-[#e8e8e8]">
           <div className="flex min-h-[260px] w-full items-center justify-center font-['Montserrat',sans-serif] text-lg font-medium text-[#1a3030] sm:min-h-[320px] sm:text-xl">
@@ -104,7 +129,7 @@ export default function Home() {
         <NatureStories />
         <BrandHighlights />
 
-        <section className="bg-[#f7efe3] pt-20">
+        <section className="bg-[#f7efe3] pt-20 pb-6">
           <div className="flex flex-col items-center">
             <h3 className="mb-10 font-medium text-[#1a3636] text-lg sm:text-[22px]">
               <a
