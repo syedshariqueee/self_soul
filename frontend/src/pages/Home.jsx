@@ -90,17 +90,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-[#6b7b6b] px-4 py-8 sm:px-6 md:px-10 md:py-10 lg:px-14">
-          <div className="mx-auto flex min-h-[208px] max-w-[1440px] flex-col items-center justify-center text-center text-white">
-            <h2 className="font-['Montserrat',sans-serif] text-xs font-medium uppercase tracking-[0.12em] sm:text-sm md:text-[15px]">
-              Clinically approved, clean beauty
-            </h2>
-            <p className="mt-3 max-w-[920px] font-['Montserrat',sans-serif] text-[11px] leading-[1.65] text-white/95 sm:text-xs sm:leading-relaxed md:text-[13px] md:leading-7">
-            Expertly formulated and clinically tested for all skin types, our products deliver a gentle yet indulgent experience that supports healthy, balanced skin. 
-            </p>
-          </div>
-        </section>
-
         <section className="bg-[#e8e8e8]">
           <div className="flex min-h-[260px] w-full items-center justify-center font-['Montserrat',sans-serif] text-lg font-medium text-[#1a3030] sm:min-h-[320px] sm:text-xl">
             Video
