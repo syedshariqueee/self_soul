@@ -8,6 +8,7 @@ import CleanBeauty from '../components/CleanBeauty';
 import HerbalBathBanner from '../components/HerbalBathBanner';
 import IngredientHighlights from '../components/IngredientHighlights';
 import RecoveryRitual from '../components/RecoveryRitual';
+import NatureStories from '../components/NatureStories';
 import { BATH_PRODUCTS } from '../data/products';
 
 const PRODUCT_BY_TITLE = new Map(BATH_PRODUCTS.map((product) => [product.title, product]));
@@ -161,6 +162,7 @@ export default function Home() {
         <HerbalBathBanner />
         <IngredientHighlights />
         <RecoveryRitual />
+        <NatureStories />
 
         <section className="bg-[#687C69] px-6 py-14 text-white sm:px-8 sm:py-16 md:py-20 lg:px-10 lg:py-[4.5rem]">
           <div className="mx-auto flex max-w-[900px] flex-col items-center">
@@ -187,58 +189,6 @@ export default function Home() {
                 &rdquo;
               </span>
             </div>
-          </div>
-        </section>
-
-        <section className="w-full">
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            <img
-              src="/home/side.jpeg"
-              alt="Mountain valley with wildflowers"
-              className="h-[320px] w-full object-cover md:h-[640px]"
-            />
-            <div className="flex min-h-[320px] flex-col items-start justify-center bg-[#ebddd1] px-8 py-12 text-left sm:px-10 sm:py-14 md:min-h-[640px] md:px-14 md:py-16 lg:px-16">
-              <h2 className="w-full max-w-[526px] font-['Montserrat',sans-serif] text-[28px] font-medium leading-[1.62] tracking-normal text-[#1B3638]">
-                Unveiling the symphony of Nature
-              </h2>
-              <p className="mt-5 w-full max-w-[640px] font-['Montserrat',sans-serif] text-xs font-normal leading-[1.62] tracking-normal text-[#41534D]">
-                Organic Works understands that true beauty should not come at the expense of the environment.
-                Every product is crafted with love and care, minimizing it&apos;s carbon footprint. The true
-                source of strength for the brand, is the earth itself, using ingredients sourced from Organic
-                farming. With 99% of it&apos;s plant based ingredients derived from sustainable sources, the brand
-                is firmly rooted in Nature&apos;s abundance.
-              </p>
-              <a
-                href="#"
-                className="mt-8 font-['Montserrat',sans-serif] text-sm font-medium text-[#1a3030] underline decoration-[#1a3030]/40 underline-offset-4 transition-colors hover:decoration-[#1a3030]"
-              >
-                Learn More
-              </a>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            <div className="order-2 flex min-h-[320px] flex-col items-center justify-center bg-[#1A1F1C] px-8 py-12 text-left sm:px-10 sm:py-14 md:order-1 md:min-h-[640px] md:py-16">
-              <h2 className="w-full max-w-[526px] font-['Montserrat',sans-serif] text-[28px] font-medium leading-[1.62] tracking-normal text-[#D6BC97]">
-                Dive into the world of Organic Works
-              </h2>
-              <p className="mt-5 w-full max-w-[526px] font-['Montserrat',sans-serif] text-xs font-normal leading-[1.62] tracking-normal text-[#FDF3EC]">
-                Elevate your senses with the purity of our secret ingredients, lovingly nurtured by the
-                Scottish landscape. Our commitment to authenticity goes beyond the surface - it&apos;s a dedication
-                to preserving the very essence of the land, ensuring that each fragrance, feel and texture
-                orchestrated into the Organic works range, is a genuine connection to the heart of Scotland.
-              </p>
-              <a
-                href="#"
-                className="mt-8 font-['Montserrat',sans-serif] text-base font-medium leading-[1.62] tracking-normal !text-white underline decoration-white/35 underline-offset-4 transition-colors hover:decoration-white"
-              >
-                Learn More
-              </a>
-            </div>
-            <img
-              src="/home/rightside.jpeg"
-              alt="Two people relaxing in a sunlit meadow"
-              className="order-1 h-[320px] w-full object-cover md:order-2 md:h-[640px]"
-            />
           </div>
         </section>
 
