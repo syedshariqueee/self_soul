@@ -11,19 +11,6 @@ import RecoveryRitual from '../components/RecoveryRitual';
 import NatureStories from '../components/NatureStories';
 import BrandHighlights from '../components/BrandHighlights';
 import InstagramBenefitsStrip from '../components/InstagramBenefitsStrip';
-import { BATH_PRODUCTS } from '../data/products';
-
-const PRODUCT_BY_TITLE = new Map(BATH_PRODUCTS.map((product) => [product.title, product]));
-
-const BESTSELLER_TILES = [
-  { title: 'Lavende Lune Soap', image: '/product_per/Lavende Lune Soap.png' },
-  { title: 'Lavende Lune Oil', image: '/product_per/Lavende Lune Oil.png' },
-  { title: 'Lavende Lune Scrub', image: '/product_per/Lavende Lune Scrub.png' },
-  { title: 'Lavende Lune Fizz', image: '/product_per/Lavende Lune Fizz.png' },
-  { title: 'Eucalume Essence Soap', image: '/product_per/Eucalume Essence Soap.png' },
-  { title: 'Herbal Powder', image: '/product_per/Herbal_powder/Herbal Powder  3.png' },
-].map((tile) => ({ ...PRODUCT_BY_TITLE.get(tile.title), ...tile }));
-
 const bathRituals = [
   { title: "Relaxing", img: "/home/relaxing.jpeg", href: "/bath?category=fizz" },
   { title: "Healing", img: "/home/healing.jpeg", href: "/bath?category=salts" },
@@ -114,45 +101,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-white px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12 lg:px-14">
-          <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-stretch gap-3 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <div className="flex min-h-[280px] items-center bg-[#41534D] px-8 py-12 font-['Montserrat',sans-serif] text-white sm:px-10 md:min-h-0 md:px-12 lg:px-14">
-              <div className="flex flex-col items-start justify-center">
-                <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Best Sellers</h2>
-                <p className="mt-3 text-lg font-medium leading-snug text-white sm:text-xl">Everlasting Favourites</p>
-                <p className="mt-4 max-w-[22ch] text-xs leading-relaxed text-white/85 sm:text-sm">
-                  <span className="block">our crowd-pleasers from</span>
-                  <span className="block">across our bath range</span>
-                </p>
-                <Link
-                  to="/bath"
-                  className="mt-8 w-fit rounded-full border border-white/70 bg-[#5c6e62] px-8 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
-                >
-                  Explore
-                </Link>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-3 md:h-full md:grid-cols-3 md:grid-rows-2">
-              {BESTSELLER_TILES.map((item) => (
-                <Link
-                  key={item.slug}
-                  to={`/bath/${item.slug}`}
-                  className="relative min-h-0 min-w-0 overflow-hidden bg-neutral-100 aspect-square"
-                >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    width={240}
-                    height={240}
-                    className="absolute inset-0 h-full w-full object-cover"
-                    loading="lazy"
-                  />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="bg-[#e8e8e8]">
           <div className="flex min-h-[260px] w-full items-center justify-center font-['Montserrat',sans-serif] text-lg font-medium text-[#1a3030] sm:min-h-[320px] sm:text-xl">
             Video
@@ -166,34 +114,6 @@ export default function Home() {
         <RecoveryRitual />
         <NatureStories />
         <BrandHighlights />
-
-        <section className="bg-[#687C69] px-6 py-14 text-white sm:px-8 sm:py-16 md:py-20 lg:px-10 lg:py-[4.5rem]">
-          <div className="mx-auto flex max-w-[900px] flex-col items-center">
-            <h2 className="text-center font-['Montserrat',sans-serif] text-xs font-medium uppercase tracking-[0.2em] text-white sm:text-sm md:text-[15px]">
-              What they say
-            </h2>
-            <div className="mx-auto mt-6 grid w-full max-w-[min(40rem,92vw)] grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-2 sm:mt-8 sm:gap-x-3 md:max-w-[44rem] md:gap-x-5">
-              <span
-                className="pt-0.5 font-serif text-[2.5rem] leading-[0.85] text-white sm:text-5xl md:text-[3.25rem]"
-                aria-hidden
-              >
-                &ldquo;
-              </span>
-              <blockquote className="min-w-0 pt-1 text-center font-['Montserrat',sans-serif] text-sm font-normal leading-[1.65] text-white sm:text-base md:pt-0.5 md:text-lg md:leading-relaxed">
-                <span className="block md:whitespace-nowrap">
-                  Leaves skin refreshed, hydrated, and glowing! Gentle, effective, and{" "}
-                </span>
-                <span className="block">perfect for all skin types.</span>
-              </blockquote>
-              <span
-                className="pt-0.5 font-serif text-[2.5rem] leading-[0.85] text-white sm:text-5xl md:text-[3.25rem]"
-                aria-hidden
-              >
-                &rdquo;
-              </span>
-            </div>
-          </div>
-        </section>
 
         <section className="bg-[#f7efe3] pt-20">
           <div className="flex flex-col items-center">
