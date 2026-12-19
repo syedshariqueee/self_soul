@@ -7,6 +7,7 @@ import ShopByRitual from '../components/ShopByRitual';
 import CleanBeauty from '../components/CleanBeauty';
 import HerbalBathBanner from '../components/HerbalBathBanner';
 import IngredientHighlights from '../components/IngredientHighlights';
+import RecoveryRitual from '../components/RecoveryRitual';
 import { BATH_PRODUCTS } from '../data/products';
 
 const PRODUCT_BY_TITLE = new Map(BATH_PRODUCTS.map((product) => [product.title, product]));
@@ -159,6 +160,7 @@ export default function Home() {
 
         <HerbalBathBanner />
         <IngredientHighlights />
+        <RecoveryRitual />
 
         <section className="bg-[#687C69] px-6 py-14 text-white sm:px-8 sm:py-16 md:py-20 lg:px-10 lg:py-[4.5rem]">
           <div className="mx-auto flex max-w-[900px] flex-col items-center">
