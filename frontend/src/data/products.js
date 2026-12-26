@@ -451,7 +451,7 @@ const NEW_VALUE_SET_GALLERIES = [
     price: 1499,
     compareAtPrice: 2000,
     category: 'BATH',
-    badge: 'New Arrival',
+    badge: null,
     image: images[0],
     images,
   };
