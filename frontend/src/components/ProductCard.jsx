@@ -21,7 +21,6 @@ function StarRating({ rating = 5 }) {
 export default function ProductCard({
   badge,
   image,
-  hoverImage,
   title,
   rating = 5,
   price,
@@ -44,16 +43,8 @@ export default function ProductCard({
         <img
           src={image}
           alt={title}
-          className={`h-full w-full transition-opacity duration-300 ${imageFit === 'contain' ? 'object-contain' : 'object-cover transition-transform duration-500 group-hover:scale-105'} ${hoverImage ? 'group-hover:opacity-0' : ''}`}
+          className={`h-full w-full ${imageFit === 'contain' ? 'object-contain' : 'object-cover transition-transform duration-500 group-hover:scale-105'}`}
         />
-        {hoverImage ? (
-          <img
-            src={hoverImage}
-            alt=""
-            aria-hidden="true"
-            className={`absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${imageFit === 'contain' ? 'object-contain' : 'object-cover'}`}
-          />
-        ) : null}
       </div>
       <h3 className="mt-3 font-['Montserrat',sans-serif] text-sm font-semibold leading-snug text-[#1a3636] sm:text-[15px]">
         {title}
