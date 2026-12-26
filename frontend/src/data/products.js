@@ -418,6 +418,45 @@ const VALUE_SET_CATALOG = [
   },
 ];
 
+// New value set galleries are ordered exactly as numbered in public/final value sets.
+const NEW_VALUE_SET_GALLERIES = [
+  { brand: 'Eucalume Essence', name: 'Eucalyptus Escape', folder: 'Eucalume Essence/Eucalyptus Escape', files: 'FIZZ, OIL, SALT 1.jpg|2.jpeg|3.jpeg|4.jpg|5.jpg|6.jpg|7.jpg|8.jpg' },
+  { brand: 'Eucalume Essence', name: 'Eucalyptus Essence', folder: 'Eucalume Essence/Eucalyptus Essence', files: '1.jpeg|2.jpeg|3.jpeg|4.jpg' },
+  { brand: 'Eucalume Essence', name: 'Forest Reverie', folder: 'Eucalume Essence/Forest Reverie', files: '1.jpg|2.jpg|3.jpg|4.jpg|5.jpg' },
+  { brand: 'Eucalume Essence', name: 'Equcalume complete ritual', folder: 'Eucalume Essence/Eucalyptus Elixir/Equcalume complete ritual', files: '1.jpg|2.jpeg|3.jpg|4.jpg|5.jpg|6.jpg|7.jpeg|8.jpg|9.jpg|10.jpg|11.jpg' },
+  { brand: 'Lavende Lune', name: 'Lavender Alchemy', folder: 'Lavende Lune/Lavender Alchemy', files: '1.webp|2.jpg|3.jpg|4.jpg|5.jpg|6.webp|7.webp|8.jpg' },
+  { brand: 'Lavende Lune', name: 'Lavender Soothe Ritual', folder: 'Lavende Lune/Lavender Soothe Ritual', files: '1.jpg|2.webp|3.jpg|4.jpg|5.jpg|6.jpg|7.jpg|8.webp|9.webp|10.webp|11.jpg|12.jpg' },
+  { brand: 'Lavende Lune', name: 'Serenity Ritual', folder: 'Lavende Lune/Serenity Ritual', files: '1.webp|2.jpg|3.jpg|4.jpg|5.jpg' },
+  { brand: 'Lavende Lune', name: 'Velvet Calm Ritual', folder: 'Lavende Lune/Velvet Calm Ritual', files: '1.webp|2.webp|3.jpg|4.webp|5.webp' },
+  { brand: 'Marigold Mirage', name: 'Golden Bloom Ritual', folder: 'Marigold Mirage/Golden Bloom Ritual', files: '1.webp|2.webp|3.webp|4.jpg|5.jpg|6.webp|7.webp|8.jpg' },
+  { brand: 'Marigold Mirage', name: 'Marigold mirage ritual set', folder: 'Marigold Mirage/Marigold mirage ritual set', files: '1.webp|2.webp|3.jpg|4.webp|5.jpg|6.webp|7.jpg|8.jpg|9.webp|10.webp|11.jpg|12.jpg' },
+  { brand: 'Marigold Mirage', name: 'Marigold Reverie', folder: 'Marigold Mirage/Marigold Reverie', files: '1.webp|2.jpg|3.webp|4.jpg|5.jpg' },
+  { brand: 'Marigold Mirage', name: 'Sunlit Serenity', folder: 'Marigold Mirage/Sunlit Serenity', files: '1.webp|2.webp|3.webp|4.jpg|5.webp' },
+  { brand: 'Mystic Mogra Muse', name: 'Blooming Serenity', folder: 'Mystic Mogra Muse/Blooming Serenity', files: '1.jpg|2.jpg|3.jpeg|4.webp|5.jpg' },
+  { brand: 'Mystic Mogra Muse', name: 'Eternal Bloom Ritual', folder: 'Mystic Mogra Muse/Eternal Bloom Ritual', files: '1.webp|2.jpg|3.jpg|4.webp|5.jpg' },
+  { brand: 'Mystic Mogra Muse', name: 'Mogra bath ritual', folder: 'Mystic Mogra Muse/Mogra bath ritual', files: '1.webp|2.jpg|3.jpg|4.jpg|5.jpg|6.jpeg|7.webp|8.jpg|9.webp|10.jpg|11.webp|12.webp' },
+  { brand: 'Mystic Mogra Muse', name: 'White Blossom Ritual', folder: 'Mystic Mogra Muse/White Blossom Ritual', files: '1.webp|2.jpg|3.jpg|4.jpg|5.webp|6.webp|7.webp|8.webp' },
+  { brand: 'Roselle rust', name: 'Divine Bloom Ritual', folder: 'Roselle rust/Divine Bloom Ritual', files: '1.webp|2.jpeg|3.jpeg|4.jpeg|5.jpg' },
+  { brand: 'Roselle rust', name: 'Rose & Earth Ritual', folder: 'Roselle rust/Rose & Earth Ritual', files: '1.webp|2.jpg|3.webp|4.webp|5.webp' },
+  { brand: 'Roselle rust', name: 'Rosewood Reverie', folder: 'Roselle rust/Rosewood Reverie', files: '1.webp|2.jpg|3.jpeg|4.jpeg|5.webp|6.webp|7.webp|8.webp|9.webp|10.jpg|11.webp|12.jpeg' },
+  { brand: 'Roselle rust', name: 'Sacred Rose Ritual', folder: 'Roselle rust/Sacred Rose Ritual', files: '1.webp|2.webp|3.jpeg|4.webp|5.webp|6.webp|7.jpeg|8.webp' },
+  { brand: 'Vanille Mocha', name: 'Espresso Glow', folder: 'Vanille Mocha/Espresso Glow', files: '1.jpg|2.jpg|3.jpg|4.jpg' },
+  { brand: 'Vanille Mocha', name: 'Mocha brew', folder: 'Vanille Mocha/Mocha brew', files: '1.jpg|2.jpg|3.jpeg|4.jpg|5.jpg' },
+  { brand: 'Vanille Mocha', name: 'Vanilla Unwind', folder: 'Vanille Mocha/Vanilla Unwind', files: '1.jpg (1).jpeg|2.jpg|3.jpg|4.jpeg|5.jpg|6.jpg|7.jpg|8.jpg' },
+  { brand: 'Vanille Mocha', name: 'Mocha Body Polish Ritual', folder: 'Vanille Mocha/Mocha Body Polish Ritual/Mocha Body Polish Ritual', files: '1.jpg|2.jpg|3.jpg|4.jpeg|5.jpg|6.jpg|7.jpg|8.jpg|9.jpg|10.jpg|11.jpg' },
+].map((set) => {
+  const images = set.files.split('|').map((file) => `/final value sets/${set.folder}/${file}`);
+  return {
+    title: `${set.brand} ${set.name}`,
+    price: 1499,
+    compareAtPrice: 2000,
+    category: 'BATH',
+    badge: 'New Arrival',
+    image: images[0],
+    images,
+  };
+});
+
 const VALUE_SET_COMPONENT_IMAGES = {
   'Lavender Lune': {
     Soap: '/product_per/lavender_lune_soap/Lavender Lune 1.png',
@@ -476,7 +515,7 @@ function getValueSetComponentImages(title) {
 }
 
 
-export const VALUE_SET_PRODUCTS = VALUE_SET_CATALOG.map((item, index) => {
+export const VALUE_SET_PRODUCTS = NEW_VALUE_SET_GALLERIES.map((item, index) => {
   const discountPercent = Math.round((1 - item.price / item.compareAtPrice) * 100);
   const componentImages = getValueSetComponentImages(item.title);
   return {
@@ -491,7 +530,7 @@ export const VALUE_SET_PRODUCTS = VALUE_SET_CATALOG.map((item, index) => {
     available: true,
     badge: item.badge,
     image: item.image,
-    images: [...new Set([item.image, ...componentImages])],
+    images: item.images?.length ? item.images : [...new Set([item.image, ...componentImages])],
     catalogPath: '/value-sets',
     subtitle: 'Curated value set with complementary Self Soul favourites',
     size: 'Value Set',

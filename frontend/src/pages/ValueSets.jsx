@@ -199,6 +199,8 @@ export default function ValueSets() {
                   key={product.id}
                   badge={product.badge}
                   image={product.image}
+                  hoverImage={product.images?.[1]}
+                  imageFit="contain"
                   title={product.title}
                   rating={product.rating}
                   price={product.price}

@@ -6,8 +6,6 @@ import Newsletter from '../components/Newsletter';
 import { getProductBySlug } from '../data/products';
 import { useCart } from '../context/useCart';
 
-import { AUTH_EVENT, readAuthUser } from '../utils/auth';
-import { WISHLIST_EVENT, isWishlisted, toggleWishlistId } from '../utils/wishlist';
 
 function StarRating({ rating = 5, className = 'h-3.5 w-3.5' }) {
   return (
@@ -63,7 +61,6 @@ export default function ProductDetail() {
   const [activeImage, setActiveImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [overviewOpen, setOverviewOpen] = useState(false);
-  const [wishlisted, setWishlisted] = useState(false);
   const [added, setAdded] = useState(false);
 
   useEffect(() => {
@@ -73,20 +70,6 @@ export default function ProductDetail() {
     setOverviewOpen(false);
     setAdded(false);
   }, [slug]);
-
-  useEffect(() => {
-    if (!product) return undefined;
-    function sync() {
-      setWishlisted(isWishlisted(product.id));
-    }
-    sync();
-    window.addEventListener(WISHLIST_EVENT, sync);
-    window.addEventListener(AUTH_EVENT, sync);
-    return () => {
-      window.removeEventListener(WISHLIST_EVENT, sync);
-      window.removeEventListener(AUTH_EVENT, sync);
-    };
-  }, [product]);
 
   if (!product) {
     return (
@@ -115,14 +98,6 @@ export default function ProductDetail() {
     navigate(`/login?next=${encodeURIComponent(`${base}/${product.slug}`)}`);
   }
 
-  function toggleWishlist() {
-    if (!readAuthUser()) {
-      requireLogin();
-      return;
-    }
-    setWishlisted(toggleWishlistId(product.id));
-  }
-
   function addToCart() {
     const result = addItem(product, quantity);
     if (result?.requiresLogin) {
@@ -140,8 +115,8 @@ export default function ProductDetail() {
 
         <section className="px-4 py-8 sm:px-6 sm:py-10 md:px-10 lg:px-14 lg:py-12">
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
-            <div className="relative flex gap-3 sm:gap-4 lg:sticky lg:top-6 lg:self-start">
-              <div className="flex w-[64px] shrink-0 flex-col gap-3 sm:w-[72px]">
+            <div className="relative flex items-start gap-3 sm:gap-4 lg:sticky lg:top-6 lg:self-start">
+              <div className="flex w-[76px] shrink-0 flex-col gap-3 sm:w-[88px]">
                 {images.map((src, index) => (
                   <button
                     key={src}
@@ -152,7 +127,7 @@ export default function ProductDetail() {
                     }`}
                     aria-label={`View image ${index + 1}`}
                   >
-                    <img src={src} alt="" className="h-full w-full object-cover" />
+                    <img src={src} alt="" className="h-full w-full object-contain" />
                   </button>
                 ))}
               </div>
@@ -187,16 +162,6 @@ export default function ProductDetail() {
                     </button>
                   </>
                 ) : null}
-                <button
-                  type="button"
-                  onClick={toggleWishlist}
-                  className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center text-[#1a1a1a]"
-                  aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-                >
-                  <svg viewBox="0 0 24 24" className="h-6 w-6" fill={wishlisted ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.5">
-                    <path d="M12.1 20.3S4 14.4 4 9.4A4.2 4.2 0 0 1 8.4 5.2c1.5 0 2.8.7 3.7 1.9 0.9-1.2 2.2-1.9 3.7-1.9A4.2 4.2 0 0 1 20 9.4c0 5-8.1 10.9-7.9 10.9z" />
-                  </svg>
-                </button>
               </div>
             </div>
 
