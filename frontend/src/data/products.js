@@ -447,7 +447,7 @@ const NEW_VALUE_SET_GALLERIES = [
 ].map((set) => {
   const images = set.files.split('|').map((file) => `/final value sets/${set.folder}/${file}`);
   return {
-    title: `${set.brand} ${set.name}`,
+    title: set.name,
     price: 1499,
     compareAtPrice: 2000,
     category: 'BATH',
