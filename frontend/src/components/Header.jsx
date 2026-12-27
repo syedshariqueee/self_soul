@@ -252,7 +252,7 @@ export default function Header() {
                           <Link
                             key={name}
                             to={`/value-sets?collection=${encodeURIComponent(name)}`}
-                            className="text-[10px] font-medium tracking-widest text-[#8b857a] transition-colors hover:text-[#2f3f36]"
+                            className="text-[12px] font-medium text-[#8b857a] transition-colors hover:text-[#2f3f36]"
                           >
                             {name}
                           </Link>
