@@ -447,6 +447,7 @@ const NEW_VALUE_SET_GALLERIES = [
 ].map((set) => {
   const images = set.files.split('|').map((file) => `/final value sets/${set.folder}/${file}`);
   return {
+    brand: set.brand,
     title: set.name,
     price: 1499,
     compareAtPrice: 2000,
@@ -521,6 +522,7 @@ export const VALUE_SET_PRODUCTS = NEW_VALUE_SET_GALLERIES.map((item, index) => {
   return {
     id: `vs-${index + 1}`,
     title: item.title,
+    collectionName: item.brand,
     slug: slugify(item.title),
     price: item.price,
     compareAtPrice: item.compareAtPrice,

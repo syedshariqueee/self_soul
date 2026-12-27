@@ -169,6 +169,11 @@ export default function ProductDetail() {
               <h1 className="text-[26px] font-bold uppercase leading-tight tracking-wide sm:text-[30px]">
                 {product.title}
               </h1>
+              {product.collectionName ? (
+                <p className="mt-1 font-['Montserrat',sans-serif] text-xs font-medium uppercase tracking-[0.12em] text-[#7a8179]">
+                  {product.collectionName}
+                </p>
+              ) : null}
               {subtitle ? (
                 <p className="mt-1.5 text-sm font-normal text-[#4a4a4a] sm:text-[15px]">{subtitle}</p>
               ) : null}

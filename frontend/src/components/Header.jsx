@@ -4,10 +4,10 @@ import { useCart } from '../context/useCart';
 
 import { AUTH_EVENT, clearAuthUser, readAuthUser } from '../utils/auth';
 import { WISHLIST_EVENT, readWishlistIds } from '../utils/wishlist';
-import { BATH_NAV_CATEGORIES, BATH_PRODUCTS, VALUE_SET_NAV_CATEGORIES, VALUE_SET_PRODUCTS } from '../data/products';
+import { BATH_NAV_CATEGORIES, BATH_PRODUCTS, VALUE_SET_PRODUCTS } from '../data/products';
 
 const BATH_MENU_PRODUCTS = BATH_PRODUCTS.slice(0, 2);
-const VALUE_MENU_PRODUCTS = VALUE_SET_PRODUCTS.slice(0, 2);
+const VALUE_MENU_COLLECTIONS = [...new Set(VALUE_SET_PRODUCTS.map((product) => product.collectionName).filter(Boolean))];
 
 const NAV_ITEMS = [
   'Home',
@@ -246,47 +246,16 @@ export default function Header() {
               {item === "Value Sets" && (
                 <div className="absolute left-0 top-[calc(100%-20px)] hidden w-full pt-[20px] group-hover/navitem:block">
                   <div className="w-full cursor-default border-b border-[#eadfcd] bg-[#f7efe3] pb-12 pt-8 shadow-xl">
-                    <div className="mx-auto flex max-w-5xl gap-16 px-8">
-                      <div className="ml-32 flex flex-col gap-3">
-                        {VALUE_SET_NAV_CATEGORIES.map((cat) => {
-                          const to = cat.query ? `/value-sets?category=${cat.query}` : '/value-sets';
-                          const isActive =
-                            pathname === '/value-sets' &&
-                            (currentCategoryQuery || null) === cat.query;
-                          return (
-                            <Link
-                              key={cat.label}
-                              to={to}
-                              className={`text-[10px] font-medium tracking-widest transition-colors ${
-                                isActive
-                                  ? "text-[#5f6a62]"
-                                  : "text-[#8b857a] hover:text-[#2f3f36]"
-                              }`}
-                            >
-                              {cat.label}
-                            </Link>
-                          );
-                        })}
-                      </div>
-
-                      <div className="flex gap-8">
-                        {VALUE_MENU_PRODUCTS.map((product) => (
-                          <div key={product.id} className="w-44 flex flex-col gap-3">
-                            <Link to={`/value-sets/${product.slug}`} className="block h-44 w-44 overflow-hidden rounded-md shadow-sm">
-                              <img
-                                src={product.image}
-                                alt={product.title}
-                                className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                              />
-                            </Link>
-                            <Link
-                              to={`/value-sets/${product.slug}`}
-                              className="flex items-start gap-1 text-[12px] font-semibold text-[#1c2d3a] hover:underline"
-                            >
-                              <svg className="mt-0.5 shrink-0" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-                              <span>{product.title}</span>
-                            </Link>
-                          </div>
+                    <div className="mx-auto max-w-5xl px-8">
+                      <div className="ml-32 flex flex-col items-start gap-3">
+                        {VALUE_MENU_COLLECTIONS.map((name) => (
+                          <Link
+                            key={name}
+                            to={`/value-sets?collection=${encodeURIComponent(name)}`}
+                            className="text-[10px] font-medium tracking-widest text-[#8b857a] transition-colors hover:text-[#2f3f36]"
+                          >
+                            {name}
+                          </Link>
                         ))}
                       </div>
                     </div>

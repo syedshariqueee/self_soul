@@ -68,18 +68,22 @@ const selectClass =
 
 export default function ValueSets() {
   const [searchParams] = useSearchParams();
-  const [collection, setCollection] = useState('all');
+  const [categorySelection, setCategorySelection] = useState('all');
   const [priceRange, setPriceRange] = useState('all');
   const [sortBy, setSortBy] = useState('best-selling');
   const categoryFilter = getValueSetCategoryFilter(searchParams.get('category'));
+  const collectionQuery = searchParams.get('collection');
 
   const products = useMemo(() => {
     let list = [...VALUE_SET_PRODUCTS];
 
     const activeCategory =
-      collection !== 'all' ? collection : categoryFilter.value;
+      categorySelection !== 'all' ? categorySelection : categoryFilter.value;
     if (activeCategory) {
       list = list.filter((p) => p.category === activeCategory);
+    }
+    if (collectionQuery) {
+      list = list.filter((p) => p.collectionName === collectionQuery);
     }
 
     if (priceRange === 'under-900') {
@@ -99,7 +103,7 @@ export default function ValueSets() {
     }
 
     return list;
-  }, [collection, priceRange, sortBy, categoryFilter.value]);
+  }, [categorySelection, collectionQuery, priceRange, sortBy, categoryFilter.value]);
 
   return (
     <main className="overflow-x-hidden bg-white text-[#203229]">
@@ -143,8 +147,8 @@ export default function ValueSets() {
                 </span>
                 <label className="relative inline-flex items-center">
                   <select
-                    value={collection}
-                    onChange={(e) => setCollection(e.target.value)}
+                    value={categorySelection}
+                    onChange={(e) => setCategorySelection(e.target.value)}
                     className={selectClass}
                     aria-label="Filter by collection"
                   >
@@ -201,6 +205,7 @@ export default function ValueSets() {
                   image={product.image}
                   imageFit="contain"
                   title={product.title}
+                  collectionName={product.collectionName}
                   rating={product.rating}
                   price={product.price}
                   compareAtPrice={product.compareAtPrice}

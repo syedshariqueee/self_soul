@@ -22,6 +22,7 @@ export default function ProductCard({
   badge,
   image,
   title,
+  collectionName,
   rating = 5,
   price,
   compareAtPrice,
@@ -46,7 +47,12 @@ export default function ProductCard({
           className={`h-full w-full ${imageFit === 'contain' ? 'object-contain' : 'object-cover transition-transform duration-500 group-hover:scale-105'}`}
         />
       </div>
-      <h3 className="mt-3 font-['Montserrat',sans-serif] text-sm font-semibold leading-snug text-[#1a3636] sm:text-[15px]">
+      {collectionName ? (
+        <p className="mt-3 font-['Montserrat',sans-serif] text-[10px] font-medium uppercase tracking-[0.12em] text-[#7a8179]">
+          {collectionName}
+        </p>
+      ) : null}
+      <h3 className={`${collectionName ? 'mt-1' : 'mt-3'} font-['Montserrat',sans-serif] text-sm font-semibold leading-snug text-[#1a3636] sm:text-[15px]`}>
         {title}
       </h3>
       <StarRating rating={rating} />
