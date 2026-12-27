@@ -104,7 +104,7 @@ export default function Header() {
 
   return (
     <header className="relative z-50 border-b border-[#eadfcd] bg-[#f7efe3] px-4 py-3 sm:px-6 md:px-8">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-2 sm:gap-4">
         <Link to="/" className="shrink-0 flex items-center">
           <img src="/Logo.png" alt="Self Soul Logo" className="h-8 sm:h-12 w-auto object-contain" />
         </Link>
@@ -263,7 +263,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 sm:gap-4">
           <button type="button" className="cursor-pointer transition-opacity hover:opacity-70">
             <img src="/icons/search.png" alt="Search" className="w-[18px] h-[18px] object-contain" />
           </button>
@@ -343,7 +343,7 @@ export default function Header() {
         </div>
       </div>
 
-      <nav className="mt-3 flex gap-2 overflow-x-auto pb-1 font-['Montserrat',sans-serif] lg:hidden">
+      <nav className="mt-3 flex flex-wrap justify-center gap-2 pb-1 font-['Montserrat',sans-serif] lg:hidden">
         {NAV_ITEMS.map((item) => (
           <Link
             key={item}
